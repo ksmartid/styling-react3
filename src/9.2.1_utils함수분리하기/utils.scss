@@ -1,0 +1,24 @@
+
+// 단축 컬러 변수(원래 쓰시던 $red/$orange/... 유지하고 싶을 때)
+$red:    oc.$oc-red-5;
+$orange: oc.$oc-orange-5;
+$yellow: oc.$oc-yellow-5;
+$green:  oc.$oc-green-5;
+$blue:   oc.$oc-blue-5;
+$indigo: oc.$oc-indigo-5;
+$violet: oc.$oc-violet-5;
+
+
+// 예: n배 정사각형(원하시는 기준 픽셀로 바꾸세요)
+$base-size: 48px;
+@mixin square($n) {
+  $size: $base-size * $n;
+  width: $size;
+  height: $size;
+  line-height: $size;   // 텍스트 수직정렬용 (필요 없으면 제거)
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}

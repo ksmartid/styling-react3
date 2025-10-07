@@ -1,0 +1,82 @@
+
+
+/* ──────────────────────────────────────────────────────────────
+   외부 유틸
+   - open-color: oc 네임스페이스로 사용 (예: oc.$oc-gray-2)
+   ────────────────────────────────────────────────────────────── */
+@use "open-color/open-color" as oc;  /* node_modules에서 로드 */
+
+/* ──────────────────────────────────────────────────────────────
+   로컬 유틸 믹스인/변수
+   - media-max: 최대 가로폭 미디어쿼리 헬퍼
+   - square: 정사각형 박스(배수 크기) 생성
+   - 단축 컬러 변수: $red 등 → open-color 매핑
+   ────────────────────────────────────────────────────────────── */
+
+@import './styles/utils.scss';
+
+
+   @mixin media-max($max) {
+  @media (max-width: $max) {
+    @content;
+  }
+}
+
+
+
+
+/* ──────────────────────────────────────────────────────────────
+   컴포넌트 스타일
+   ────────────────────────────────────────────────────────────── */
+.SassComponent {
+  display: flex;
+
+  /* open-color 변수는 oc 네임스페이스로 접근해야 합니다 */
+  background: oc.$oc-gray-2;
+
+  /* 기존 '@include media("<768px")' → 로컬 믹스인으로 대체 */
+  @include media-max(768px) {
+    background: oc.$oc-gray-9;
+  }
+
+  .box {
+    background: red; /* 일반 CSS: .SassComponent .box 와 동일 */
+    cursor: pointer;
+    transition: all 0.3s ease-in;
+
+    &.red {
+      /* .red 클래스가 .box 와 함께 사용됐을 때 */
+      background: $red;
+      @include square(1);
+    }
+    &.orange {
+      background: $orange;
+      @include square(2);
+    }
+    &.yellow {
+      background: $yellow;
+      @include square(3);
+    }
+    &.green {
+      background: $green;
+      @include square(4);
+    }
+    &.blue {
+      background: $blue;
+      @include square(5);
+    }
+    &.indigo {
+      background: $indigo;
+      @include square(6);
+    }
+    &.violet {
+      background: $violet;
+      @include square(7);
+    }
+
+    &:hover {
+      /* .box에 마우스 오버 시 */
+      background: black;
+    }
+  }
+}
